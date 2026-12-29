@@ -1,0 +1,40 @@
+apiVersion: resource.k8s.io/v1
+kind: ResourceClaimTemplate
+metadata:
+  name: gpu-nic-numa
+spec:
+  spec:
+    devices:
+      requests:
+        - name: gpu
+          exactly:
+            deviceClassName: gpu.nvidia.com
+            count: 1
+        - name: nic
+          exactly:
+            deviceClassName: cx7-compute
+            count: 1
+            selectors:
+              - cel:
+                  expression: 'device.attributes["dra.net"].rdma == true'
+      constraints:
+        - requests: [gpu, nic]
+          matchAttribute: resource.kubernetes.io/numaNode
+        - requests: [gpu, nic]
+          matchAttribute: resource.kubernetes.io/pcieRoot
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: gpu-nic-numa
+spec:
+  resourceClaims:
+    - name: devices
+      resourceClaimTemplateName: gpu-nic-numa
+  containers:
+    - name: app
+      image: debian:bookworm-slim
+      command: ["sleep", "infinity"]
+      resources:
+        claims:
+          - name: devices

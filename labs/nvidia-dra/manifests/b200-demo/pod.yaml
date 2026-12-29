@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: training-pod              # ④ Pod 名称，自定义
+spec:
+  resourceClaims:
+    - name: accelerator           # ⑤ Pod 内部的资源声明名称
+      resourceClaimTemplateName: b200-template  # 引用 ①
+  containers:
+    - name: pytorch               # ⑥ 容器名称，自定义
+      image: debian:bookworm-slim  # Mokka 注入的 nvidia-smi 依赖 glibc
+      command: ["sleep", "infinity"]
+      resources:
+        claims:
+          - name: accelerator     # 引用 Pod 内的别名

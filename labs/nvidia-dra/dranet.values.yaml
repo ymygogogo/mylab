@@ -1,0 +1,15 @@
+podLabels:
+  nvml-mock.nvidia.com/host-sys: "true"
+extraVolumes:
+  - name: host-sys
+    hostPath: {path: /sys}
+extraVolumeMounts:
+  - name: host-sys
+    mountPath: /sys
+
+# Publish both simulated NIC models. DeviceClass selects the compute ports.
+args:
+  filter: >-
+    "dra.net/pciDevice" in attributes &&
+    attributes["dra.net/pciDevice"].StringValue in
+    ["MT2910 Family [ConnectX-7]", "MT43244 BlueField-3 integrated ConnectX-7 network controller"]

@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1656" viewBox="0 0 1040 1656" role="img" aria-labelledby="title desc">
+<title id="title">一张 B200 从申请到回收，谁负责哪一步？</title>
+<desc id="desc">左栏是执行者，右栏是操作和结果。实验者提交清单，控制器生成 Claim，调度器分配 gpu-4。kubelet 通过 NVIDIA DRA 插件准备设备，containerd 应用 CDI 配置。删除 Pod 后，插件清理节点文件，控制器回收 Claim。</desc>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC","WenQuanYi Zen Hei",sans-serif;fill:#15334d;font-size:21px}.bold{font-weight:700}.hint{fill:#405d73;font-size:19px}.stage{fill:#fff;font-size:23px;font-weight:700}.actor{font-size:23px;font-weight:700}.manual{fill:#974410}</style>
+<rect width="100%" height="100%" fill="#f2f6fa" rx="18"/>
+<text x="30" y="51" class="bold" style="font-size:33px">一张 B200 从申请到回收</text>
+<text x="1010" y="49" text-anchor="end" class="hint">training-pod　 /　 gpu-4</text>
+<text x="92" y="101" class="bold">执行者</text>
+<text x="382" y="101" class="bold">操作与结果</text>
+<text x="1008" y="101" text-anchor="end" class="manual">橙色标出手动操作</text>
+<g transform="translate(0 122)">
+<rect x="20" width="1000" height="525" rx="12" fill="white"/>
+<rect x="20" width="1000" height="60" rx="10" fill="#225493"/>
+<text x="43" y="39" class="stage">01　发布设备与申请 GPU</text>
+<text x="994" y="38" text-anchor="end" style="fill:white;font-size:20px">Kubernetes 控制面</text>
+<g transform="translate(0 60)">
+<path d="M42 0H997" stroke="#dfe7ed"/>
+<rect x="30" y="6" width="298" height="81" rx="8" fill="#edf4fa"/>
+<circle cx="59" cy="46" r="17" fill="#225493"/>
+<text x="59" y="53" text-anchor="middle" style="fill:white;font-size:19px">1</text>
+<text x="89" y="37" class="actor" style="fill:#225493">NVIDIA DRA 插件</text>
+<text x="89" y="66" class="hint">节点上的设备发现</text>
+<path d="M339 46H365M357 38L365 46L357 54" fill="none" stroke="#225493" stroke-width="2.5"/>
+<text x="382" y="37" class="bold">向 API Server 发布 ResourceSlice</text>
+<text x="382" y="69" class="hint">列出每张 GPU 的名称、型号和 UUID。</text></g>
+<g transform="translate(0 153)">
+<path d="M42 0H997" stroke="#dfe7ed"/>
+<rect x="30" y="6" width="298" height="81" rx="8" fill="#fff0db"/>
+<circle cx="59" cy="46" r="17" fill="#984411"/>
+<text x="59" y="53" text-anchor="middle" style="fill:white;font-size:19px">2</text>
+<text x="89" y="37" class="actor" style="fill:#984411">实验者</text>
+<text x="89" y="66" class="hint">kubectl apply</text>
+<path d="M339 46H365M357 38L365 46L357 54" fill="none" stroke="#984411" stroke-width="2.5"/>
+<text x="382" y="37" class="bold">提交 DeviceClass、ResourceClaimTemplate 和 Pod</text>
+<text x="382" y="69" class="hint">设备类筛选 B200，training-pod 引用模板申请 1 张。</text></g>
+<g transform="translate(0 246)">
+<path d="M42 0H997" stroke="#dfe7ed"/>
+<rect x="30" y="6" width="298" height="81" rx="8" fill="#edf4fa"/>
+<circle cx="59" cy="46" r="17" fill="#225493"/>
+<text x="59" y="53" text-anchor="middle" style="fill:white;font-size:19px">3</text>
+<text x="89" y="37" class="actor" style="fill:#225493">资源申请控制器</text>
+<text x="89" y="66" class="hint">kube-controller-manager</text>
+<path d="M339 46H365M357 38L365 46L357 54" fill="none" stroke="#225493" stroke-width="2.5"/>
+<text x="382" y="37" class="bold">按 b200-template 创建 ResourceClaim</text>
+<text x="382" y="69" class="hint">在 Pod 状态中记录 Claim 名称，设置 Pod 为 Claim 的属主。</text></g>
+<g transform="translate(0 339)">
+<path d="M42 0H997" stroke="#dfe7ed"/>
+<rect x="30" y="6" width="298" height="81" rx="8" fill="#edf4fa"/>
+<circle cx="59" cy="46" r="17" fill="#225493"/>
+<text x="59" y="53" text-anchor="middle" style="fill:white;font-size:19px">4</text>
+<text x="89" y="37" class="actor" style="fill:#225493">kube-scheduler</text>
+<text x="89" y="66" class="hint">调度器</text>
+<path d="M339 46H365M357 38L365 46L357 54" fill="none" stroke="#225493" stroke-width="2.5"/>
+<text x="382" y="37" class="bold">根据设备类、设备清单和占用情况选卡</text>
+<text x="382" y="69" class="hint">把 gpu-4 写入 Claim 的 allocation，为 training-pod 预留。</text></g>
+<g transform="translate(0 432)">
+<path d="M42 0H997" stroke="#dfe7ed"/>
+<rect x="30" y="6" width="298" height="81" rx="8" fill="#edf4fa"/>
+<circle cx="59" cy="46" r="17" fill="#225493"/>
+<text x="59" y="53" text-anchor="middle" style="fill:white;font-size:19px">5</text>
+<text x="89" y="37" class="actor" style="fill:#225493">kube-scheduler</text>
+<text x="89" y="66" class="hint">调度器</text>
+<path d="M339 46H365M357 38L365 46L357 54" fill="none" stroke="#225493" stroke-width="2.5"/>
+<text x="382" y="37" class="bold">通过 API Server 将 Pod 绑定到节点</text>
+<text x="382" y="69" class="hint">目标节点为 mokka-dra-worker2。</text></g>
+</g>
+<g transform="translate(0 663)">
+<rect x="20" width="1000" height="525" rx="12" fill="white"/>
+<rect x="20" width="1000" height="60" rx="10" fill="#096961"/>
+<text x="43" y="39" class="stage">02　准备设备与创建容器</text>
+<text x="994" y="38" text-anchor="end" style="fill:white;font-size:20px">mokka-dra-worker2</text>
+<g transform="translate(0 60)">
+<path d="M42 0H997" stroke="#dfe7ed"/>
+<rect x="30" y="6" width="298" height="81" rx="8" fill="#edf4fa"/>
+<circle cx="59" cy="46" r="17" fill="#096961"/>
+<text x="59" y="53" text-anchor="middle" style="fill:white;font-size:19px">1</text>
+<text x="89" y="37" class="actor" style="fill:#096961">kubelet</text>
+<text x="89" y="66" class="hint">节点代理</text>
+<path d="M339 46H365M357 38L365 46L357 54" fill="none" stroke="#096961" stroke-width="2.5"/>
+<text x="382" y="37" class="bold">读取 Claim，向 NVIDIA DRA 插件请求准备设备</text>
+<text x="382" y="69" class="hint">调用 NodePrepareResources，传入 Claim 信息。</text></g>
+<g transform="translate(0 153)">
+<path d="M42 0H997" stroke="#dfe7ed"/>
+<rect x="30" y="6" width="298" height="81" rx="8" fill="#edf4fa"/>
+<circle cx="59" cy="46" r="17" fill="#096961"/>
+<text x="59" y="53" text-anchor="middle" style="fill:white;font-size:19px">2</text>
+<text x="89" y="37" class="actor" style="fill:#096961">NVIDIA DRA 插件</text>
+<text x="89" y="66" class="hint">GPU 设备准备</text>
+<path d="M339 46H365M357 38L365 46L357 54" fill="none" stroke="#096961" stroke-width="2.5"/>
+<text x="382" y="37" class="bold">写入节点 CDI 文件，向 kubelet 返回设备标识</text>
+<text x="382" y="69" class="hint">标识为 k8s.gpu.nvidia.com/claim=&lt;Claim UID&gt;-gpu-4。</text></g>
+<g transform="translate(0 246)">
+<path d="M42 0H997" stroke="#dfe7ed"/>
+<rect x="30" y="6" width="298" height="81" rx="8" fill="#edf4fa"/>
+<circle cx="59" cy="46" r="17" fill="#096961"/>
+<text x="59" y="53" text-anchor="middle" style="fill:white;font-size:19px">3</text>
+<text x="89" y="37" class="actor" style="fill:#096961">kubelet</text>
+<text x="89" y="66" class="hint">节点代理</text>
+<path d="M339 46H365M357 38L365 46L357 54" fill="none" stroke="#096961" stroke-width="2.5"/>
+<text x="382" y="37" class="bold">将 CDI 设备标识传给 containerd</text>
+<text x="382" y="69" class="hint">通过 CRI 的 CreateContainer 请求传递。</text></g>
+<g transform="translate(0 339)">
+<path d="M42 0H997" stroke="#dfe7ed"/>
+<rect x="30" y="6" width="298" height="81" rx="8" fill="#edf4fa"/>
+<circle cx="59" cy="46" r="17" fill="#096961"/>
+<text x="59" y="53" text-anchor="middle" style="fill:white;font-size:19px">4</text>
+<text x="89" y="37" class="actor" style="fill:#096961">containerd</text>
+<text x="89" y="66" class="hint">容器运行时</text>
+<path d="M339 46H365M357 38L365 46L357 54" fill="none" stroke="#096961" stroke-width="2.5"/>
+<text x="382" y="37" class="bold">读取 CDI 文件，将设备配置写入 OCI 运行时配置</text>
+<text x="382" y="69" class="hint">容器内的设备路径为 /dev/nvidia4。</text></g>
+<g transform="translate(0 432)">
+<path d="M42 0H997" stroke="#dfe7ed"/>
+<rect x="30" y="6" width="298" height="81" rx="8" fill="#fff0db"/>
+<circle cx="59" cy="46" r="17" fill="#984411"/>
+<text x="59" y="53" text-anchor="middle" style="fill:white;font-size:19px">5</text>
+<text x="89" y="37" class="actor" style="fill:#984411">实验者</text>
+<text x="89" y="66" class="hint">kubectl exec</text>
+<path d="M339 46H365M357 38L365 46L357 54" fill="none" stroke="#984411" stroke-width="2.5"/>
+<text x="382" y="37" class="bold">在 training-pod 内运行 nvidia-smi -L</text>
+<text x="382" y="69" class="hint">容器只看到一张 B200，显示为 GPU 0。</text></g>
+</g>
+<g transform="translate(0 1204)">
+<rect x="20" width="1000" height="432" rx="12" fill="white"/>
+<rect x="20" width="1000" height="60" rx="10" fill="#465976"/>
+<text x="43" y="39" class="stage">03　删除 Pod 与回收设备</text>
+<text x="994" y="38" text-anchor="end" style="fill:white;font-size:20px">仅适用于本例的模板申请</text>
+<g transform="translate(0 60)">
+<path d="M42 0H997" stroke="#dfe7ed"/>
+<rect x="30" y="6" width="298" height="81" rx="8" fill="#fff0db"/>
+<circle cx="59" cy="46" r="17" fill="#984411"/>
+<text x="59" y="53" text-anchor="middle" style="fill:white;font-size:19px">1</text>
+<text x="89" y="37" class="actor" style="fill:#984411">实验者</text>
+<text x="89" y="66" class="hint">kubectl delete</text>
+<path d="M339 46H365M357 38L365 46L357 54" fill="none" stroke="#984411" stroke-width="2.5"/>
+<text x="382" y="37" class="bold">向 API Server 提交删除 training-pod 的请求</text>
+<text x="382" y="69" class="hint">本次只删除 Pod，保留设备类和模板。</text></g>
+<g transform="translate(0 153)">
+<path d="M42 0H997" stroke="#dfe7ed"/>
+<rect x="30" y="6" width="298" height="81" rx="8" fill="#edf4fa"/>
+<circle cx="59" cy="46" r="17" fill="#465976"/>
+<text x="59" y="53" text-anchor="middle" style="fill:white;font-size:19px">2</text>
+<text x="89" y="37" class="actor" style="fill:#465976">kubelet</text>
+<text x="89" y="66" class="hint">节点代理</text>
+<path d="M339 46H365M357 38L365 46L357 54" fill="none" stroke="#465976" stroke-width="2.5"/>
+<text x="382" y="37" class="bold">容器停止后，请求 NVIDIA DRA 插件释放设备</text>
+<text x="382" y="69" class="hint">调用 NodeUnprepareResources。</text></g>
+<g transform="translate(0 246)">
+<path d="M42 0H997" stroke="#dfe7ed"/>
+<rect x="30" y="6" width="298" height="81" rx="8" fill="#edf4fa"/>
+<circle cx="59" cy="46" r="17" fill="#465976"/>
+<text x="59" y="53" text-anchor="middle" style="fill:white;font-size:19px">3</text>
+<text x="89" y="37" class="actor" style="fill:#465976">NVIDIA DRA 插件</text>
+<text x="89" y="66" class="hint">节点清理</text>
+<path d="M339 46H365M357 38L365 46L357 54" fill="none" stroke="#465976" stroke-width="2.5"/>
+<text x="382" y="37" class="bold">清理该 Claim 在节点上的 CDI 文件</text>
+<text x="382" y="69" class="hint">其他 Claim 的 CDI 文件仍然保留。</text></g>
+<g transform="translate(0 339)">
+<path d="M42 0H997" stroke="#dfe7ed"/>
+<rect x="30" y="6" width="298" height="81" rx="8" fill="#edf4fa"/>
+<circle cx="59" cy="46" r="17" fill="#465976"/>
+<text x="59" y="53" text-anchor="middle" style="fill:white;font-size:19px">4</text>
+<text x="89" y="37" class="actor" style="fill:#465976">垃圾回收控制器</text>
+<text x="89" y="66" class="hint">kube-controller-manager</text>
+<path d="M339 46H365M357 38L365 46L357 54" fill="none" stroke="#465976" stroke-width="2.5"/>
+<text x="382" y="37" class="bold">根据 ownerReferences 发起删除关联 Claim</text>
+<text x="382" y="69" class="hint">资源申请控制器清理预留并解除删除保护后，Claim 消失。</text></g>
+</g>
+</svg>

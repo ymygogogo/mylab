@@ -1,0 +1,21 @@
+# Local credentials and command output
+.env
+.env.*
+.kube/
+*kubeconfig*
+*.pem
+*.key
+*.log
+*.dump
+.DS_Store
+.vscode/
+.idea/
+
+# Downloaded Helm chart, local plugin link and rendered copies
+/labs/nvidia-dra/dra-driver-nvidia-gpu/
+/labs/nvidia-dra/*.tgz
+/labs/nvidia-dra/scripts/kubectl-dra
+/labs/nvidia-dra/docs/dra-components.pdf
+
+# Local Obsidian settings
+.obsidian/

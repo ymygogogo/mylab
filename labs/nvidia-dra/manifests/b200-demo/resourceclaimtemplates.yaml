@@ -1,0 +1,12 @@
+apiVersion: resource.k8s.io/v1
+kind: ResourceClaimTemplate
+metadata:
+  name: b200-template           # ① 模板名称，自定义
+spec:
+  spec:
+    devices:
+      requests:
+        - name: card              # ② 设备请求名称，自定义
+          exactly:
+            deviceClassName: b200.gpu.nvidia.com  # ③ 已有 DeviceClass
+            count: 1

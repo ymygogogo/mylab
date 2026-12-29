@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 736" width="960" height="736" role="img" aria-labelledby="title desc">
+  <title id="title">mokka-dra 实验环境</title>
+  <desc id="desc">一个控制节点和两个配置相同的 worker。各 worker 上的 Mokka 模拟八张 B200、八个 CX7 端口和四个 BlueField-3 端口。计算网卡类仅匹配 CX7。</desc>
+  <style>
+    text {font-family:Arial,"Microsoft YaHei","WenQuanYi Zen Hei",sans-serif;fill:#15334a;font-size:19px}
+    .heading {font-size:24px;font-weight:bold}
+    .strong {font-weight:bold}
+    .white {fill:white}
+    .muted {fill:#445f72;font-size:17px}
+    .green {fill:#066c60}
+    .blue {fill:#245c9b}
+    .panel {fill:white;stroke:#bfcedb}
+  </style>
+  <defs>
+    <g id="worker">
+      <rect width="444" height="174" rx="12" class="panel"/>
+      <path d="M16 49H428" stroke="#d7e3ed"/>
+      <text x="222" y="79" text-anchor="middle">kubelet · containerd · Mokka</text>
+      <rect x="14" y="98" width="204" height="62" rx="7" fill="#e6effe"/>
+      <rect x="226" y="98" width="204" height="62" rx="7" fill="#daf4ee"/>
+      <g text-anchor="middle">
+        <text x="116" y="123" class="strong blue">NVIDIA DRA</text>
+        <text x="116" y="148" class="blue">8 张 B200</text>
+        <text x="328" y="123" class="strong green">dranet</text>
+        <text x="328" y="148" class="green">12 个网络端口</text>
+      </g>
+    </g>
+  </defs>
+  <rect width="960" height="736" rx="16" fill="#f1f6fa"/>
+  <text x="26" y="37" class="heading">mokka-dra</text>
+  <text x="934" y="36" text-anchor="end" class="muted">Docker  /  kind  /  Kubernetes 1.35.0</text>
+  <rect x="24" y="56" width="912" height="116" rx="12" fill="#143752"/>
+  <g text-anchor="middle">
+    <text x="480" y="88" class="white heading">mokka-dra-control-plane</text>
+    <text x="480" y="120" class="white">API Server 保存设备清单和申请　·　控制器创建 Claim　·　调度器选择节点和设备</text>
+    <text x="480" y="150" style="fill:#bbddf0;font-size:17px">dranet 在此节点发布 0 个设备</text>
+  </g>
+  <g stroke-width="2.5" fill="none">
+    <path d="M64 228V176m-6 7 6-7 6 7 M532 228V176m-6 7 6-7 6 7" stroke="#067769"/>
+    <path d="M428 172V224m-6-7 6 7 6-7 M896 172V224m-6-7 6 7 6-7" stroke="#245c9b"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="155" y="206" class="green">ResourceSlice</text>
+    <text x="340" y="206" class="blue">Pod 与分配结果</text>
+    <text x="623" y="206" class="green">ResourceSlice</text>
+    <text x="808" y="206" class="blue">Pod 与分配结果</text>
+  </g>
+  <g xmlns:xlink="http://www.w3.org/1999/xlink">
+    <use x="24" y="228" xlink:href="#worker"/>
+    <use x="492" y="228" xlink:href="#worker"/>
+  </g>
+  <text x="246" y="260" text-anchor="middle" class="heading">mokka-dra-worker</text>
+  <text x="714" y="260" text-anchor="middle" class="heading">mokka-dra-worker2</text>
+  <text x="26" y="446" class="heading">每台 worker 的模拟拓扑</text>
+  <text x="934" y="445" text-anchor="end" class="muted">12 个网络端口中，8 个匹配 cx7-compute</text>
+  <rect x="24" y="466" width="912" height="246" rx="12" class="panel"/>
+  <rect x="40" y="482" width="880" height="44" rx="7" fill="#e6effe"/>
+  <text x="480" y="511" text-anchor="middle" class="blue strong">GPU0 ～ GPU7　·　两颗 NVSwitch　·　任意两张 GPU 之间均为 NV18</text>
+  <path d="M480 544V694" stroke="#bfcedb"/>
+  <g text-anchor="middle">
+    <text x="254" y="566" class="strong">NUMA 0　·　CPU 0–1</text>
+    <text x="706" y="566" class="strong">NUMA 1　·　CPU 2–3</text>
+    <text x="254" y="602" class="green strong">GPU0–3　↔　NIC4–7</text>
+    <text x="706" y="602" class="green strong">GPU4–7　↔　NIC8–11</text>
+    <text x="254" y="631" class="muted">按编号依次配对，每对路径为 PXB</text>
+    <text x="706" y="631" class="muted">按编号依次配对，每对路径为 PXB</text>
+    <rect x="40" y="652" width="425" height="44" rx="6" fill="#fff1d9"/>
+    <rect x="495" y="652" width="425" height="44" rx="6" fill="#fff1d9"/>
+    <text x="252" y="681" style="fill:#764716">BlueField-3 · NIC0 存储 / NIC1 管理</text>
+    <text x="708" y="681" style="fill:#764716">BlueField-3 · NIC2 存储 / NIC3 管理</text>
+  </g>
+</svg>
