@@ -105,7 +105,34 @@ kubectl -n mokka rollout status ds/nvml-mock --timeout=120s
 daemon set "nvml-mock" successfully rolled out
 ```
 
-**检查模拟拓扑。** 安装驱动前，先在 Mokka Pod 中查看一台 worker 的完整拓扑。
+**确认 GPU 型号和显存。** 在 Mokka Pod 中运行 `nvidia-smi`，查看一台 worker 上的模拟 GPU。
+
+```bash
+kubectl -n mokka exec ds/nvml-mock -- nvidia-smi
+```
+
+本次输出共 8 张 NVIDIA B200，每张显存为 184320 MiB（180 GiB）。下面节选 GPU 0 和 GPU 7。
+
+```text
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.65.06              Driver Version: 580.65.06      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA B200                    On  |   00000000:1A:00.0 Off |                    0 |
+| N/A   35C    P0            130W / 1000W |       0MiB / 184320MiB |     25%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+...
+|   7  NVIDIA B200                    On  |   00000000:DA:00.0 Off |                    0 |
+| N/A   35C    P0            130W / 1000W |       0MiB / 184320MiB |     35%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+```
+
+**检查模拟拓扑。** 接着查看 GPU 与网卡的连接关系。
 
 ```bash
 kubectl -n mokka exec ds/nvml-mock -- nvidia-smi topo -m
