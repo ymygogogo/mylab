@@ -105,6 +105,28 @@ kubectl -n mokka rollout status ds/nvml-mock --timeout=120s
 daemon set "nvml-mock" successfully rolled out
 ```
 
+**检查模拟拓扑。** 安装驱动前，先在 Mokka Pod 中查看一台 worker 的完整拓扑。
+
+```bash
+kubectl -n mokka exec ds/nvml-mock -- nvidia-smi topo -m
+```
+
+两台 worker 的实测拓扑一致。下表节选 GPU0、8 个 CX7 计算端口和 NUMA Affinity 列，省略的 NIC0～NIC3 属于两张 BlueField-3。
+
+```text
+      GPU0  NIC4  NIC5  NIC6  NIC7  NIC8  NIC9  NIC10 NIC11 NUMA
+GPU0  X     PXB   NODE  NODE  NODE  SYS   SYS   SYS   SYS   0
+GPU1  NV18  NODE  PXB   NODE  NODE  SYS   SYS   SYS   SYS   0
+GPU2  NV18  NODE  NODE  PXB   NODE  SYS   SYS   SYS   SYS   0
+GPU3  NV18  NODE  NODE  NODE  PXB   SYS   SYS   SYS   SYS   0
+GPU4  NV18  SYS   SYS   SYS   SYS   PXB   NODE  NODE  NODE  1
+GPU5  NV18  SYS   SYS   SYS   SYS   NODE  PXB   NODE  NODE  1
+GPU6  NV18  SYS   SYS   SYS   SYS   NODE  NODE  PXB   NODE  1
+GPU7  NV18  SYS   SYS   SYS   SYS   NODE  NODE  NODE  PXB   1
+```
+
+- **看 GPU 互联。** 完整矩阵中，任意两张不同 GPU 的交点都是 `NV18`，表示模拟了 18 条 NVLink。`X` 表示设备自身。
+- **看网卡配对。** 沿 GPU3 这一行看，NIC7（`mlx5_7`）为 `PXB`，路径经过多个 PCIe 桥。NIC4～NIC6 为 `NODE`，同属 NUMA 0，路径跨 PCIe 主桥。NIC8～NIC11 为 `SYS`，路径跨 NUMA 节点。
 
 **安装 NVIDIA DRA 驱动。** 实验没有部署 Node Feature Discovery，手动标记两个 worker。驱动从 Mokka 的目录读取模拟 GPU，实验不使用 ComputeDomain。
 
